@@ -123,6 +123,7 @@ img.photo{display:block;width:100%;object-fit:cover;border-radius:3px}
 @media print{.lang-bar{display:none}}
 /* Traduções */
 .tr{display:none;font-size:10px;color:var(--gold2);font-style:italic;margin-left:4px}
+.show-en .tr.en,.show-fr .tr.fr,.show-es .tr.es{display:inline}
 </style>
 </head>
 <body>
@@ -335,14 +336,9 @@ function setLang(lang) {
     b.classList.toggle('active', b.dataset.lang === lang);
   });
   var sheet = document.getElementById('sheet');
-  if (lang === 'pt') {
-    sheet.classList.remove('show-lang');
-    document.querySelectorAll('.tr').forEach(function(el) { el.style.display = 'none'; });
-  } else {
-    sheet.classList.add('show-lang');
-    document.querySelectorAll('.tr').forEach(function(el) {
-      el.style.display = el.classList.contains(lang) ? 'inline' : 'none';
-    });
+  sheet.classList.remove('show-lang','show-en','show-fr','show-es');
+  if (lang !== 'pt') {
+    sheet.classList.add('show-lang','show-'+lang);
   }
 }
 function fit(){
