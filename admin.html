@@ -475,13 +475,32 @@
                                 <option value="">— Selecionar —</option>
                                 <optgroup label="🌞 Almoço">
                                     <option value="12:00">12:00</option>
+                                    <option value="12:15">12:15</option>
                                     <option value="12:30">12:30</option>
+                                    <option value="12:45">12:45</option>
                                     <option value="13:00">13:00</option>
+                                    <option value="13:15">13:15</option>
                                     <option value="13:30">13:30</option>
+                                    <option value="13:45">13:45</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="14:15">14:15</option>
+                                    <option value="14:30">14:30</option>
+                                    <option value="14:45">14:45</option>
                                 </optgroup>
                                 <optgroup label="🌙 Jantar">
+                                    <option value="19:30">19:30</option>
+                                    <option value="19:45">19:45</option>
                                     <option value="20:00">20:00</option>
+                                    <option value="20:15">20:15</option>
                                     <option value="20:30">20:30</option>
+                                    <option value="20:45">20:45</option>
+                                    <option value="21:00">21:00</option>
+                                    <option value="21:15">21:15</option>
+                                    <option value="21:30">21:30</option>
+                                    <option value="21:45">21:45</option>
+                                    <option value="22:00">22:00</option>
+                                    <option value="22:15">22:15</option>
+                                    <option value="22:30">22:30</option>
                                 </optgroup>
                             </select>
                         </div>
@@ -836,7 +855,7 @@ async function carregarTudo() {
         const obs = r.detalhes ? (r.detalhes.obs || JSON.stringify(r.detalhes)) : '';
         return {
             id: String(r.id || ''), nome: String(r.cliente_nome || ''),
-            hora, turno: hora < '16:00' ? 'Almoço' : 'Jantar',
+            hora, turno: hora < '19:00' ? 'Almoço' : 'Jantar',
             pax: parseInt(r.pax) || 0, status: String(r.status || 'pendente'),
             chegou: !!r.chegou,
             tel: String(r.cliente_telemovel || ''),
@@ -973,8 +992,8 @@ function mudarTurnoMapa(turno, btn) {
 }
 
 // Slots de tempo para almoço e jantar
-const SLOTS_ALMOCO = ['11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00'];
-const SLOTS_JANTAR = ['19:00','19:30','20:00','20:30','21:00','21:30','22:00','22:30'];
+const SLOTS_ALMOCO = ['12:00','12:15','12:30','12:45','13:00','13:15','13:30','13:45','14:00','14:15','14:30','14:45'];
+const SLOTS_JANTAR = ['19:30','19:45','20:00','20:15','20:30','20:45','21:00','21:15','21:30','21:45','22:00','22:15','22:30'];
 
 function renderizarTimeline() {
     const container = document.getElementById('timelineContainer');
@@ -1318,7 +1337,7 @@ async function verificarDisp() {
     aviso.classList.remove('visivel'); btn.disabled = false;
     if (!data || !horario || !pax) return;
     try {
-        // Determinar turno: almoço = 12:00–15:59, jantar = 20:00+
+        // Determinar turno: almoço = 12:00–15:59, jantar = 19:30+
         const turno = horario < '16:00' ? 'almoco' : 'jantar';
         // Buscar TODAS as reservas do mesmo turno no mesmo dia (não apenas a mesma hora)
         const rows = await sb(
