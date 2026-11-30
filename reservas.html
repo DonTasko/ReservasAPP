@@ -502,7 +502,7 @@
 
     const almocoIni = ref.almocoRestIni || ref.almocoIni || '12:00';
     const almocoFim = ref.almocoRestFim || ref.almocoFim || '15:00';
-    const jantarIni = ref.jantarRestIni || ref.jantarIni || '20:00';
+    const jantarIni = ref.jantarRestIni || ref.jantarIni || '19:30';
     const jantarFim = ref.jantarRestFim || ref.jantarFim || '23:30';
     // Cozinha = última hora de reserva; fallback para hora de fecho do restaurante
     const cozinhaAlmoco = ref.almocoResFim || almocoFim;
@@ -674,11 +674,11 @@
     const almocoResIni = (diaConf && (diaConf.almocoResIni || diaConf.almocoIni)) || '12:00';
     const almocoResFim = (diaConf && (diaConf.almocoResFim || diaConf.almocoFim)) || '14:00';
     const almocoRestFim = (diaConf && (diaConf.almocoRestFim || diaConf.almocoFim)) || '15:00';
-    const intervalo = (diaConf && diaConf.intervalo) || 30;
+    const intervalo = (diaConf && diaConf.intervalo) || 15;
     const almocoSlots = gerarSlots(almocoResIni, almocoResFim, intervalo);
 
     // Slots de jantar — usar jantarResIni/Fim
-    const jantarResIni = (diaConf && (diaConf.jantarResIni || diaConf.jantarIni)) || '';
+    const jantarResIni = (diaConf && (diaConf.jantarResIni || diaConf.jantarIni)) || '19:30';
     const jantarResFim = (diaConf && (diaConf.jantarResFim || diaConf.jantarFim)) || '';
     const jantarRestFim = (diaConf && (diaConf.jantarRestFim || diaConf.jantarFim)) || '23:30';
     const jantarSlots = jantarResIni && jantarResFim ? gerarSlots(jantarResIni, jantarResFim, intervalo) : [];
@@ -709,7 +709,7 @@
   }
 
   function gerarSlots(inicio, fim, intervalo) {
-    intervalo = intervalo || 30;
+    intervalo = intervalo || 15;
     const slots = [];
     let [h, m] = inicio.split(':').map(Number);
     const [hF, mF] = fim.split(':').map(Number);
