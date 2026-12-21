@@ -3,123 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bebidas | Don Tasko</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Carta de Vinhos | Don Tasko</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 :root {
-  --primary: #1a1a1a; --accent: #d4a574; --light: #f5f5f0;
-  --secondary: #5a4a3a; --card: #2a2a2a;
+  --bg: #000; --fg: #f4efe6; --muted: #9a958c;
+  --branco: #ffd98e; --tinto: #8f6f96; --rose: #dc6384; --espumante: #f2b13a; --outros: #d4a574;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Montserrat', sans-serif; background: var(--primary); color: var(--light); min-height: 100vh; }
+body { background: var(--bg); color: var(--fg); font-family: 'Oswald', sans-serif; font-weight: 300; min-height: 100vh; }
 
-header { position: sticky; top: 0; background: var(--primary); border-bottom: 1px solid var(--accent); z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
-.header-content { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem; display: flex; justify-content: space-between; align-items: center; }
-.logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--light); letter-spacing: 2px; }
-.nav-links { display: flex; gap: 1.5rem; align-items: center; }
-.nav-links a { color: var(--light); text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s ease; }
-.nav-links a:hover { color: var(--accent); }
+.topnav { display: flex; justify-content: center; gap: 1.6rem; padding: 1rem; font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; }
+.topnav a { color: var(--muted); text-decoration: none; }
+.topnav a:hover { color: var(--fg); }
 
-.wrapper { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
-.page-title { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; text-align: center; margin-bottom: 1rem; letter-spacing: 3px; }
-.page-subtitle { text-align: center; color: var(--accent); font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 2rem; }
+.card { max-width: 980px; margin: 0 auto; padding: 1rem 1.2rem 2.5rem; }
 
-.filtros-container { background: #222; border: 1px solid #333; border-radius: 14px; padding: 1.2rem 1rem; margin-bottom: 2rem; }
-.filtros-titulo { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; }
-.filtros-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
-.filtros-row:last-child { margin-bottom: 0; }
-.filtro-separator { height: 1px; background: #333; margin: 0.8rem 0; }
-.filtro-btn { background: transparent; border: 1px solid #444; color: #999; padding: 0.35rem 0.9rem; border-radius: 20px; cursor: pointer; font-size: 0.78rem; font-family: 'Montserrat', sans-serif; transition: all 0.2s ease; letter-spacing: 0.5px; }
-.filtro-btn:hover { border-color: var(--accent); color: var(--accent); }
-.filtro-btn.active { background: var(--accent); border-color: var(--accent); color: var(--primary); font-weight: 600; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+.brand { font-family: 'Yellowtail', cursive; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; color: var(--fg); }
+.card-title { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: 2px; text-transform: uppercase; line-height: 1; }
 
-.loading { text-align: center; padding: 3rem; color: var(--accent); font-size: 1.2rem; }
+.filtros { display: none; margin-bottom: 1.6rem; }
+.filtros-row { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .55rem; align-items: center; }
+.filtros-label { font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); min-width: 56px; }
+.filtro-btn { background: transparent; border: 1px solid #3a3a3a; color: var(--muted); padding: .22rem .8rem; border-radius: 20px; cursor: pointer; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: .78rem; letter-spacing: 1px; transition: all .2s; }
+.filtro-btn:hover { border-color: var(--branco); color: var(--branco); }
+.filtro-btn.active { background: var(--fg); border-color: var(--fg); color: #000; font-weight: 500; }
 
-.category { margin-bottom: 3rem; }
-.category h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 2px solid var(--accent); cursor: pointer; transition: color 0.3s ease; display: flex; justify-content: space-between; align-items: center; }
-.category h2:hover { color: var(--accent); }
-.category h2::after { content: '▼'; font-size: 1rem; transition: transform 0.3s ease; }
-.category h2.collapsed::after { transform: rotate(-90deg); }
-.items { display: grid; gap: 0.9rem; }
-.items.hidden { display: none; }
+.columns { column-count: 2; column-gap: 3rem; }
+.group { break-inside: avoid; margin-bottom: 2.1rem; }
+.group h2 { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 2rem; letter-spacing: 3px; text-transform: uppercase; text-align: center; margin-bottom: .7rem; line-height: 1.1; }
+.group.branco h2 { color: var(--branco); }
+.group.tinto h2 { color: var(--tinto); }
+.group.rose h2 { color: var(--rose); }
+.group.espumante h2 { color: var(--espumante); }
+.group.outros h2 { color: var(--outros); }
 
-.item { background: var(--card); border-radius: 10px; padding: 1rem; transition: all 0.3s ease; border: 1px solid #333; position: relative; display: flex; gap: 1rem; align-items: flex-start; }
-.item:hover { background: #333; border-color: var(--accent); box-shadow: 0 4px 16px rgba(212,165,116,0.15); }
+.row { display: flex; align-items: baseline; gap: .35rem; margin-bottom: .55rem; }
+.row .nome { font-family: 'Yellowtail', cursive; font-size: 1.55rem; line-height: 1.15; color: var(--fg); cursor: default; }
+.row .nome.has-img { cursor: pointer; }
+.row .nome.has-img:hover { color: var(--branco); }
+.row .dots { flex: 1; border-bottom: 2px dotted #777; min-width: 14px; transform: translateY(-4px); }
+.row .preco { font-weight: 300; font-size: 1.2rem; letter-spacing: 1px; white-space: nowrap; }
+.row .preco .velho { text-decoration: line-through; color: var(--muted); font-size: .9rem; margin-right: .4rem; }
+.row .preco .promo { color: var(--espumante); font-weight: 500; }
+.sub { font-size: .78rem; color: var(--muted); letter-spacing: .5px; margin: -.35rem 0 .75rem; line-height: 1.35; }
+.sub .reg { text-transform: uppercase; letter-spacing: 1.5px; font-size: .68rem; }
+.sub a.viv { color: #c0185a; text-decoration: none; margin-left: .5rem; font-weight: 400; }
+.sub a.viv:hover { color: #e0407a; }
 
-.item-image-wrapper { flex-shrink: 0; width: 65px; height: 65px; border-radius: 6px; overflow: hidden; background: #1a1a1a; border: 1px solid #444; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; position: relative; }
-.item-image-wrapper:hover { border-color: var(--accent); box-shadow: 0 3px 10px rgba(212,165,116,0.25); }
-.item-image { width: 100%; height: 100%; object-fit: cover; cursor: pointer; display: block; transition: transform 0.3s ease; }
-.item-image:hover { transform: scale(1.15); }
-.item-image-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #555; font-size: 1.8rem; background: #222; }
+.uvas { break-inside: avoid; text-align: center; margin: .5rem 0 2.1rem; }
+.uvas svg { width: 170px; max-width: 60%; height: auto; opacity: .92; }
 
-.vivino-badge { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%); padding: 4px 3px 3px; display: flex; align-items: center; justify-content: center; gap: 2px; text-decoration: none; transition: background 0.2s; cursor: pointer; }
-.vivino-badge:hover { background: linear-gradient(to top, rgba(154,16,66,0.9) 0%, rgba(154,16,66,0.3) 100%); }
-.vivino-score { font-size: 0.72rem; font-weight: 700; color: #fff; letter-spacing: 0.3px; line-height: 1; }
-.vivino-star { font-size: 0.65rem; color: #f1c40f; line-height: 1; }
-.vivino-logo-dot { width: 6px; height: 6px; background: #9a1042; border-radius: 50%; flex-shrink: 0; }
+.loading, .sem-resultados { text-align: center; padding: 3rem 1rem; color: var(--muted); letter-spacing: 1px; }
+.sem-resultados { display: none; }
 
-.item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.4rem; }
-.item-header { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
-.item-name { font-weight: 500; font-size: 1rem; letter-spacing: 0.3px; color: var(--light); }
+.rodape { text-align: center; margin-top: 1rem; font-weight: 500; font-size: 1.15rem; letter-spacing: 1px; }
+.rodape small { display: block; font-size: .7rem; color: var(--muted); letter-spacing: 2px; margin-top: .5rem; font-weight: 300; text-transform: uppercase; }
 
-.vivino-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; color: #9a1042; text-decoration: none; background: rgba(154,16,66,0.12); border: 1px solid rgba(154,16,66,0.3); padding: 2px 7px; border-radius: 10px; font-weight: 600; transition: all 0.2s; margin-top: 2px; width: fit-content; }
-.vivino-link:hover { background: rgba(154,16,66,0.25); border-color: #9a1042; color: #c0185a; }
-.vivino-link-dot { width: 5px; height: 5px; background: #9a1042; border-radius: 50%; }
-
-.price-wrapper { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; white-space: nowrap; }
-.old-price { text-decoration: line-through; color: #999; font-size: 0.9rem; }
-.promo-price { color: #f39c12; font-weight: 700; font-size: 1.05rem; }
-.regular-price { font-weight: 600; color: var(--accent); font-size: 1rem; }
-.desc { font-size: 0.85rem; color: #aaa; line-height: 1.4; }
-
-.sem-resultados { text-align: center; padding: 3rem; color: #666; font-size: 1rem; display: none; }
-
-.image-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; cursor: pointer; animation: fadeIn 0.3s ease; }
+.image-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.95); z-index: 1000; justify-content: center; align-items: center; cursor: pointer; }
 .image-modal.active { display: flex; }
-.image-modal img { max-width: 90%; max-height: 90%; border-radius: 10px; box-shadow: 0 10px 50px rgba(0,0,0,0.8); cursor: default; }
-.image-modal .close-btn { position: absolute; top: 30px; right: 30px; font-size: 3rem; color: white; cursor: pointer; background: rgba(0,0,0,0.5); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; border: none; padding: 0; }
-.image-modal .close-btn:hover { background: var(--accent); transform: rotate(90deg); color: #1a1a1a; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.image-modal img { max-width: 90%; max-height: 90%; border-radius: 10px; cursor: default; }
+.image-modal .close-btn { position: absolute; top: 24px; right: 24px; font-size: 2.2rem; color: #fff; background: rgba(255,255,255,.1); width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer; }
 
-@media (max-width: 768px) {
-  .header-content { flex-direction: column; gap: 1rem; }
-  .nav-links { flex-direction: column; gap: 1rem; }
-  .page-title { font-size: 2rem; }
-  .item { flex-direction: column; align-items: center; text-align: center; }
-  .item-image-wrapper { width: 100px; height: 100px; }
-  .item-header { justify-content: center; }
-  .vivino-link { margin: 0 auto; }
-  .image-modal .close-btn { top: 10px; right: 10px; width: 40px; height: 40px; font-size: 2rem; }
+@media (max-width: 720px) {
+  .columns { column-count: 1; }
+  .card-head { justify-content: center; text-align: center; }
+  .group h2 { font-size: 1.7rem; }
 }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-content">
-    <div class="logo">Don Tasko</div>
-    <div class="nav-links">
-      <a href="index.html">Início</a>
-      <a href="menu.html">Comida</a>
-      <a href="reservas.html">Reservas</a>
-    </div>
-  </div>
-</header>
+<nav class="topnav">
+  <a href="index.html">Início</a>
+  <a href="menu.html">Comida</a>
+  <a href="reservas.html">Reservas</a>
+</nav>
 
-<div class="wrapper">
-  <h1 class="page-title">Carta de Vinhos</h1>
-  <p class="page-subtitle">Seleção Premium</p>
-
-  <div class="filtros-container" id="filtrosContainer" style="display:none;">
-    <p class="filtros-titulo">Tipo</p>
-    <div class="filtros-row" id="filtrosTipo"></div>
-    <div class="filtro-separator"></div>
-    <p class="filtros-titulo">Região</p>
-    <div class="filtros-row" id="filtrosRegiao"></div>
+<div class="card">
+  <div class="card-head">
+    <div class="brand">Don Tasko</div>
+    <h1 class="card-title">Carta de Vinhos</h1>
   </div>
 
-  <div id="menu" class="loading">Carregando bebidas...</div>
+  <div class="filtros" id="filtros">
+    <div class="filtros-row"><span class="filtros-label">Tipo</span><span id="filtrosTipo" style="display:contents"></span></div>
+    <div class="filtros-row"><span class="filtros-label">Região</span><span id="filtrosRegiao" style="display:contents"></span></div>
+  </div>
+
+  <div id="menu" class="loading">A carregar a carta…</div>
   <div class="sem-resultados" id="semResultados">Nenhum resultado para esta combinação de filtros.</div>
+
+  <div class="rodape">www.dontasko.pt<small>Castelo Branco</small></div>
 </div>
 
 <div class="image-modal" id="imageModal" onclick="closeImageModal()">
@@ -133,10 +109,7 @@ let todosItens = [];
 let filtroTipoAtivo = 'Todos';
 let filtroRegiaoAtivo = 'Todas';
 
-const REGIOES_CONHECIDAS = [
-  'Alentejo','Douro','Beiras','Setubal','Setúbal','Minho',
-  'Dão','Dao','Tejo','Lisboa','Algarve','Verde','Verdes','Ribatejo'
-];
+const REGIOES_CONHECIDAS = ['Alentejo','Douro','Beiras','Setubal','Setúbal','Minho','Dão','Dao','Tejo','Lisboa','Algarve','Verde','Verdes','Ribatejo'];
 
 function parsearCategoria(categoria) {
   let regiao = null, tipo = categoria;
@@ -152,8 +125,19 @@ function parsearCategoria(categoria) {
 }
 
 function emRotura(item) {
-  return item.rotura === true
-    || (item.Rotura && ['X','TRUE','SIM'].includes(item.Rotura.toString().toUpperCase()));
+  return item.rotura === true || (item.Rotura && ['X','TRUE','SIM'].includes(item.Rotura.toString().toUpperCase()));
+}
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// Cor e ordem de cada tipo na carta
+function estilo(tipo) {
+  const t = tipo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (/espum|cava|champ|bruto|brut/.test(t)) return { cls: 'espumante', ordem: 4 };
+  if (/ros[eé]/.test(t) || /\brose\b/.test(t)) return { cls: 'rose', ordem: 3 };
+  if (/branc/.test(t)) return { cls: 'branco', ordem: 1 };
+  if (/tint/.test(t)) return { cls: 'tinto', ordem: 2 };
+  return { cls: 'outros', ordem: 5 };
 }
 
 async function loadMenu() {
@@ -161,181 +145,145 @@ async function loadMenu() {
     const itens = await apiRequest('getBebidas');
     if (!Array.isArray(itens)) throw new Error(itens.message || 'Erro ao carregar bebidas');
 
-    // ✅ Ocultar itens em rotura — não aparecem no menu público
-    todosItens = itens.filter(item =>
-      (item.nome || item.Nome) &&
-      (item.categoria || item.Categoria) &&
-      !emRotura(item)
-    );
+    todosItens = itens.filter(i => (i.nome || i.Nome) && (i.categoria || i.Categoria) && !emRotura(i));
 
     const tipos = new Set(), regioes = new Set();
     todosItens.forEach(item => {
-      const cat = item.categoria || item.Categoria || '';
-      const { tipo, regiao } = parsearCategoria(cat);
-      item._tipo = tipo;
-      item._regiao = regiao;
-      tipos.add(tipo);
-      regioes.add(regiao);
+      const { tipo, regiao } = parsearCategoria(item.categoria || item.Categoria || '');
+      item._tipo = tipo; item._regiao = regiao;
+      tipos.add(tipo); regioes.add(regiao);
     });
 
-    construirFiltros([...tipos].sort(), [...regioes].sort());
+    const tiposOrd = [...tipos].sort((a, b) => estilo(a).ordem - estilo(b).ordem || a.localeCompare(b));
+    construirFiltros(tiposOrd, [...regioes].sort());
     renderMenu();
-    document.getElementById('filtrosContainer').style.display = 'block';
+    document.getElementById('filtros').style.display = 'block';
   } catch (error) {
-    document.getElementById('menu').innerHTML = `
-      <div style="text-align:center;color:#e74c3c;padding:3rem;">
-        <h3>Erro ao carregar o menu</h3><p>${error.message}</p>
-        <button onclick="location.reload()" style="margin-top:2rem;padding:0.8rem 1.5rem;background:var(--accent);color:#1a1a1a;border:none;border-radius:8px;cursor:pointer;font-weight:600;">🔄 Tentar novamente</button>
-      </div>`;
+    document.getElementById('menu').innerHTML = `<div style="color:#e74c3c">Erro ao carregar a carta: ${esc(error.message)}<br><br><button class="filtro-btn" onclick="location.reload()">Tentar novamente</button></div>`;
   }
 }
 
-function construirFiltros(tipos, regioes) {
-  const cTipo = document.getElementById('filtrosTipo');
-  const cRegiao = document.getElementById('filtrosRegiao');
-  const btnTodos = criarBtn('Todos', true, () => setFiltroTipo('Todos', btnTodos));
-  cTipo.appendChild(btnTodos);
-  tipos.forEach(t => { const b = criarBtn(t, false, () => setFiltroTipo(t, b)); cTipo.appendChild(b); });
-  const btnTodas = criarBtn('Todas', true, () => setFiltroRegiao('Todas', btnTodas));
-  cRegiao.appendChild(btnTodas);
-  regioes.forEach(r => { const b = criarBtn(r, false, () => setFiltroRegiao(r, b)); cRegiao.appendChild(b); });
-}
-
 function criarBtn(label, ativo, onClick) {
-  const btn = document.createElement('button');
-  btn.className = 'filtro-btn' + (ativo ? ' active' : '');
-  btn.textContent = label;
-  btn.addEventListener('click', onClick);
-  return btn;
+  const b = document.createElement('button');
+  b.className = 'filtro-btn' + (ativo ? ' active' : '');
+  b.textContent = label;
+  b.addEventListener('click', onClick);
+  return b;
 }
 
-function setFiltroTipo(valor, btn) {
-  filtroTipoAtivo = valor;
-  document.querySelectorAll('#filtrosTipo .filtro-btn').forEach(b => b.classList.remove('active'));
+function construirFiltros(tipos, regioes) {
+  const cT = document.getElementById('filtrosTipo'), cR = document.getElementById('filtrosRegiao');
+  const bT = criarBtn('Todos', true, () => setFiltro('tipo', 'Todos', bT)); cT.appendChild(bT);
+  tipos.forEach(t => { const b = criarBtn(t, false, () => setFiltro('tipo', t, b)); cT.appendChild(b); });
+  const bR = criarBtn('Todas', true, () => setFiltro('regiao', 'Todas', bR)); cR.appendChild(bR);
+  regioes.forEach(r => { const b = criarBtn(r, false, () => setFiltro('regiao', r, b)); cR.appendChild(b); });
+}
+
+function setFiltro(qual, valor, btn) {
+  if (qual === 'tipo') filtroTipoAtivo = valor; else filtroRegiaoAtivo = valor;
+  const cont = document.getElementById(qual === 'tipo' ? 'filtrosTipo' : 'filtrosRegiao');
+  cont.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   renderMenu();
 }
 
-function setFiltroRegiao(valor, btn) {
-  filtroRegiaoAtivo = valor;
-  document.querySelectorAll('#filtrosRegiao .filtro-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderMenu();
+// Cacho de uvas em traço (desenhado por código)
+function cachoUvas() {
+  const R = 15, linhas = [5, 5, 4, 4, 3, 2, 1];
+  let bagos = '', y = 78;
+  linhas.forEach((n, i) => {
+    const x0 = 100 - (n - 1) * R;
+    for (let k = 0; k < n; k++) {
+      const cx = x0 + k * 2 * R + (i % 2 ? 2 : -2), cy = y;
+      bagos += `<circle cx="${cx}" cy="${cy}" r="${R - 1}" fill="#0c0c0c" stroke="#e8e4da" stroke-width="1.3"/>`
+             + `<path d="M${cx - 6} ${cy - 4} q3 -5 8 -4" fill="none" stroke="#e8e4da" stroke-width="1" opacity=".7"/>`
+             + `<path d="M${cx - 5} ${cy + 3} l6 4 M${cx - 1} ${cy + 1} l6 4" stroke="#e8e4da" stroke-width=".7" opacity=".45"/>`;
+    }
+    y += R * 1.55;
+  });
+  const folha = `<path d="M100 70 C70 20 20 28 14 52 C34 52 40 66 48 74 C62 66 80 66 100 70 Z" fill="#0c0c0c" stroke="#e8e4da" stroke-width="1.4"/>`
+              + `<path d="M100 70 L30 48 M72 62 L50 74 M64 56 L40 56" stroke="#e8e4da" stroke-width=".9" fill="none" opacity=".7"/>`;
+  const caule = `<path d="M100 76 C100 56 108 44 124 34 M124 34 C132 20 150 20 156 30" fill="none" stroke="#e8e4da" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${caule}${folha}${bagos}</svg>`;
 }
 
 function renderMenu() {
   const container = document.getElementById('menu');
-  container.innerHTML = '';
-  container.className = '';
+  container.className = ''; container.innerHTML = '';
 
-  const itensFiltrados = todosItens.filter(item =>
-    (filtroTipoAtivo === 'Todos' || item._tipo === filtroTipoAtivo) &&
-    (filtroRegiaoAtivo === 'Todas' || item._regiao === filtroRegiaoAtivo)
-  );
+  const filtrados = todosItens.filter(i =>
+    (filtroTipoAtivo === 'Todos' || i._tipo === filtroTipoAtivo) &&
+    (filtroRegiaoAtivo === 'Todas' || i._regiao === filtroRegiaoAtivo));
 
-  const semResultados = document.getElementById('semResultados');
-  if (!itensFiltrados.length) { semResultados.style.display = 'block'; return; }
-  semResultados.style.display = 'none';
+  const sem = document.getElementById('semResultados');
+  if (!filtrados.length) { sem.style.display = 'block'; return; }
+  sem.style.display = 'none';
 
-  const menu = {};
-  itensFiltrados.forEach(item => {
-    const cat = item.categoria || item.Categoria || '';
-    if (!menu[cat]) menu[cat] = [];
-    menu[cat].push(item);
-  });
+  const grupos = {};
+  filtrados.forEach(i => { (grupos[i._tipo] = grupos[i._tipo] || []).push(i); });
+  const tipos = Object.keys(grupos).sort((a, b) => estilo(a).ordem - estilo(b).ordem || a.localeCompare(b));
 
-  Object.keys(menu).forEach(cat => {
-    const section = document.createElement('div');
-    section.className = 'category';
+  const cols = document.createElement('div');
+  cols.className = 'columns';
 
-    const h2 = document.createElement('h2');
-    h2.textContent = cat + ' (' + menu[cat].length + ')';
+  tipos.forEach((tipo, idx) => {
+    const g = document.createElement('div');
+    g.className = 'group ' + estilo(tipo).cls;
+    let html = `<h2>${esc(tipo)}</h2>`;
 
-    const itemsDiv = document.createElement('div');
-    itemsDiv.className = 'items';
-    h2.onclick = () => { itemsDiv.classList.toggle('hidden'); h2.classList.toggle('collapsed'); };
+    grupos[tipo].forEach(item => {
+      const nome  = item.nome || item.Nome || '';
+      const preco = item.preco || parseFloat(item['Preço']) || 0;
+      const obs   = item.observacoes || item.Observações || item.Observacoes || '';
+      const img   = item.imagem || item.Link_Imagem || item.Imagem || '';
+      const promo = item.promocao ? parseFloat(item.promocao.toString().replace(',', '.')) : null;
+      const pont  = item.pontuacao ? parseFloat(item.pontuacao) : null;
+      const viv   = item.linkVivino || '';
+      const temPromo = promo && !isNaN(promo) && promo > 0;
 
-    menu[cat].forEach(item => {
-      const nome       = item.nome   || item.Nome   || '';
-      const preco      = item.preco  || parseFloat(item['Preço']) || 0;
-      const obs        = item.observacoes || item.Observações || item.Observacoes || '';
-      const img        = item.imagem || item.Link_Imagem || item.Imagem || '';
-      const promo      = item.promocao ? parseFloat(item.promocao.toString().replace(',', '.')) : null;
-      const pontuacao  = item.pontuacao ? parseFloat(item.pontuacao) : null;
-      const linkVivino = item.linkVivino || '';
+      const fmt = v => v.toFixed(2).replace('.', ',');
+      const precoHtml = temPromo
+        ? `<span class="velho">${fmt(preco)}</span><span class="promo">${fmt(promo)} €</span>`
+        : `${fmt(preco)} €`;
 
-      const hasPromo = promo && !isNaN(promo) && promo > 0;
-      const priceHtml = hasPromo
-        ? `<div class="price-wrapper"><span class="old-price">${preco.toFixed(2)} €</span><span class="promo-price">${promo.toFixed(2)} €</span></div>`
-        : `<div class="price-wrapper"><span class="regular-price">${preco.toFixed(2)} €</span></div>`;
+      const imgAttr = img ? ` has-img" data-img="${esc(img)}" data-nome="${esc(nome)}` : '';
+      html += `<div class="row"><span class="nome${imgAttr}">${esc(nome)}</span><span class="dots"></span><span class="preco">${precoHtml}</span></div>`;
 
-      // Badge Vivino em cima da foto
-      const vivinoBadgeHtml = pontuacao
-        ? (linkVivino
-          ? `<a href="${linkVivino}" target="_blank" rel="noopener" class="vivino-badge" onclick="event.stopPropagation()" title="Ver no Vivino">
-              <span class="vivino-logo-dot"></span>
-              <span class="vivino-star">★</span>
-              <span class="vivino-score">${pontuacao.toFixed(1)}</span>
-             </a>`
-          : `<div class="vivino-badge" title="Pontuação Vivino">
-              <span class="vivino-star">★</span>
-              <span class="vivino-score">${pontuacao.toFixed(1)}</span>
-             </div>`)
-        : '';
-
-      // Link Vivino junto ao nome
-      const vivinoLinkHtml = linkVivino
-        ? `<a href="${linkVivino}" target="_blank" rel="noopener" class="vivino-link" onclick="event.stopPropagation()">
-            <span class="vivino-link-dot"></span> Ver no Vivino
-           </a>`
-        : '';
-
-      const div = document.createElement('div');
-      div.className = 'item';
-
-      let html = img
-        ? `<div class="item-image-wrapper">
-            <img src="${img}" alt="${nome.replace(/"/g,'&quot;')}" class="item-image"
-              onclick="openImageModal('${img.replace(/'/g,"\\'")}', '${nome.replace(/'/g,"\\'")}')">
-            ${vivinoBadgeHtml}
-           </div>`
-        : `<div class="item-image-wrapper">
-            <div class="item-image-placeholder">🍷</div>
-            ${vivinoBadgeHtml}
-           </div>`;
-
-      html += `<div class="item-info">
-        <div class="item-header">
-          <div class="item-name">${nome}</div>
-          ${priceHtml}
-        </div>
-        ${obs ? `<div class="desc">${obs}</div>` : ''}
-        ${vivinoLinkHtml}
-      </div>`;
-
-      div.innerHTML = html;
-      itemsDiv.appendChild(div);
+      const partes = [];
+      if (item._regiao && item._regiao !== 'Outras') partes.push(`<span class="reg">${esc(item._regiao)}</span>`);
+      if (obs) partes.push(esc(obs));
+      let extra = partes.join(' · ');
+      if (pont) extra += (extra ? ' ' : '') + (viv
+        ? `<a class="viv" href="${esc(viv)}" target="_blank" rel="noopener">★ ${pont.toFixed(1)}</a>`
+        : `<span class="viv" style="color:#c0185a;margin-left:.5rem">★ ${pont.toFixed(1)}</span>`);
+      if (extra) html += `<div class="sub">${extra}</div>`;
     });
 
-    section.appendChild(h2);
-    section.appendChild(itemsDiv);
-    container.appendChild(section);
+    g.innerHTML = html;
+    cols.appendChild(g);
+
+    // Cacho de uvas a meio da carta, como no modelo
+    if (idx === Math.min(1, tipos.length - 1)) {
+      const u = document.createElement('div');
+      u.className = 'uvas'; u.innerHTML = cachoUvas();
+      cols.appendChild(u);
+    }
   });
+
+  container.appendChild(cols);
+  container.querySelectorAll('.nome.has-img').forEach(el =>
+    el.addEventListener('click', () => openImageModal(el.dataset.img, el.dataset.nome)));
 }
 
 function openImageModal(url, name) {
-  event.stopPropagation();
   document.getElementById('imageModal').classList.add('active');
-  document.getElementById('modalImage').src = url;
-  document.getElementById('modalImage').alt = name;
+  const m = document.getElementById('modalImage'); m.src = url; m.alt = name;
   document.body.style.overflow = 'hidden';
 }
-
 function closeImageModal() {
   document.getElementById('imageModal').classList.remove('active');
   document.body.style.overflow = 'auto';
 }
-
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeImageModal(); });
 window.addEventListener('DOMContentLoaded', loadMenu);
 </script>
